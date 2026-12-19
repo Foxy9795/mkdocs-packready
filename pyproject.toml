@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mkdocs-packready"
+version = "0.1.0"
+description = "Check rendered MkDocs sites for missing local assets and network dependencies"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{name = "PackReady contributors"}]
+dependencies = ["mkdocs>=1.6,<2", "packready>=0.4.0,<0.5"]
+keywords = ["mkdocs", "offline", "documentation", "assets"]
+
+[project.entry-points."mkdocs.plugins"]
+packready = "mkdocs_packready:PackReadyPlugin"
+
+[project.urls]
+Homepage = "https://github.com/Foxy9795/mkdocs-packready"
+Issues = "https://github.com/Foxy9795/mkdocs-packready/issues"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+py-modules = ["mkdocs_packready"]
