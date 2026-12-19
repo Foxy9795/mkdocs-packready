@@ -22,5 +22,9 @@ jobs:
       - run: python -m build
       - run: python -m twine check --strict dist/*
       - run: python -m pip install dist/*.whl
+        if: matrix.python != '3.12'
+      - run: python -m pip install -r example/requirements.txt dist/*.whl
+        if: matrix.python == '3.12'
+      - run: python -m mkdocs build --strict -f example/mkdocs.yml
       - run: python -m pip check
       - run: python -m unittest discover -s tests -v

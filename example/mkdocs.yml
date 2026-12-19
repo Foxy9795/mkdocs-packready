@@ -1,0 +1,8 @@
+site_name: Offline field notes
+use_directory_urls: false
+theme:
+  name: null
+  custom_dir: theme
+plugins:
+  - packready:
+      fail_on: blockers

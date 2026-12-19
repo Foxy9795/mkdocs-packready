@@ -55,6 +55,22 @@ heading anchors, browser behaviour and resources loaded by later build hooks nee
 separate testing. Use a clean build to avoid stale files hiding omissions.
 Build logs can include relative paths and hostnames.
 
+## Build the offline example
+
+The [example](example/) uses a local theme, system fonts and a CSS compass image.
+From a checkout in a fresh virtual environment:
+
+```sh
+python -m pip install -r example/requirements.txt .
+python -m mkdocs build --strict -f example/mkdocs.yml
+```
+
+Open `example/site/index.html` directly. To see a failure, temporarily rename
+`example/docs/compass.svg` and rebuild. The error points to the stylesheet.
+Restore the filename and rebuild to clear the error. The example pins its
+dependencies for repeatable builds. Library users keep the version ranges
+declared in pyproject.toml.
+
 ## Development
 
 Install from this checkout with `python -m pip install -e .`. Run
